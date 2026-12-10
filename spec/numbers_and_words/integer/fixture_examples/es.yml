@@ -72,6 +72,10 @@ to_words:
     999999999: novecientos noventa y nueve millones novecientos noventa y nueve mil novecientos noventa y nueve
   billions:
     1000000000: mil millones
+    1001000000: mil un millones
+    1001500000: mil un millones quinientos mil
+    1002000000: mil dos millones
+    21001000000: veintiún mil un millones
     1174315110: mil ciento setenta y cuatro millones trescientos quince mil ciento diez
     1174315119: mil ciento setenta y cuatro millones trescientos quince mil ciento diecinueve
     15174315119: quince mil ciento setenta y cuatro millones trescientos quince mil ciento diecinueve
@@ -79,6 +83,7 @@ to_words:
     935174315119: novecientos treinta y cinco mil ciento setenta y cuatro millones trescientos quince mil ciento diecinueve
   trillions:
     1000000000000: un billón
+    1001000000000000: mil un billones
     2935174315119: dos billones novecientos treinta y cinco mil ciento setenta y cuatro millones trescientos quince mil ciento diecinueve
   male gender:
     options:

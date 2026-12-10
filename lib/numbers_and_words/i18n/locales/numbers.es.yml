@@ -29,7 +29,8 @@ es:
     count_ones: [cero, un, dos, tres, cuatro, cinco, seis, siete, ocho, nueve]
     count_twenties: [_, veintiún, veintidós, veintitrés, veinticuatro, veinticinco, veintiséis, veintisiete, veintiocho, veintinueve]
     # Rule sets for whole numbers (see NumbersAndWords::Rules): the key is the smallest number a rule applies to.
-    # The long scale says "mil millones", or only "mil" before a count of millions ("mil un millón").
+    # The long scale says "mil millones", or only "mil" before a count of millions, which is then always plural
+    # ("mil un millones").
     # How decimals are read (see Decorators.readings) and the genders of their parts (see RuleSets#decimal_gender).
     decimals: {reading: counted_fraction, fractional_gender: female}
     rules:
@@ -78,31 +79,31 @@ es:
       after-billions:
         0: '{billions}'
         1: '{billions} {=cardinal}'
-        1000000: '{thousands} {=cardinal}'
+        1000000: '{thousands} {<count} {millions.other}[ {>cardinal}]'
       after-quadrillions:
         0: '{quadrillions}'
         1: '{quadrillions} {=cardinal}'
-        1000000000000: '{thousands} {=cardinal}'
+        1000000000000: '{thousands} {<count} {trillions.other}[ {>cardinal}]'
       after-sextillions:
         0: '{sextillions}'
         1: '{sextillions} {=cardinal}'
-        1000000000000000000: '{thousands} {=cardinal}'
+        1000000000000000000: '{thousands} {<count} {quintillions.other}[ {>cardinal}]'
       after-octillions:
         0: '{octillions}'
         1: '{octillions} {=cardinal}'
-        1000000000000000000000000: '{thousands} {=cardinal}'
+        1000000000000000000000000: '{thousands} {<count} {septillions.other}[ {>cardinal}]'
       after-decillions:
         0: '{decillions}'
         1: '{decillions} {=cardinal}'
-        1000000000000000000000000000000: '{thousands} {=cardinal}'
+        1000000000000000000000000000000: '{thousands} {<count} {nonillions.other}[ {>cardinal}]'
       after-duodecillions:
         0: '{duodecillions}'
         1: '{duodecillions} {=cardinal}'
-        1000000000000000000000000000000000000: '{thousands} {=cardinal}'
+        1000000000000000000000000000000000000: '{thousands} {<count} {undecillions.other}[ {>cardinal}]'
       after-quattuordecillions:
         0: '{quattuordecillions}'
         1: '{quattuordecillions} {=cardinal}'
-        1000000000000000000000000000000000000000000: '{thousands} {=cardinal}'
+        1000000000000000000000000000000000000000000: '{thousands} {<count} {tredecillions.other}[ {>cardinal}]'
       # Each group of an ordinal is ordinal; a scale ordinal joins its count without spaces or accents
       # ("dosmilésimo", "veintiunmilésimo", "treintaiunmilésimo").
       ordinal:
