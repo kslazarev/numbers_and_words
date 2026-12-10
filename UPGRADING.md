@@ -1,5 +1,17 @@
 # Upgrading
 
+## Upgrading to Version 1.2.3
+
+### Spanish Counts of Millions After Mil Are Plural
+
+A Spanish number of a thousand millions or more whose count of millions ends in one, such as 1,001,000,000, now reads the scale word in the plural. A count such as "mil un" or "veintiún mil un" is more than one, so the noun is plural, as in "novecientos un millones". The same applies to billones and larger scales.
+
+```ruby
+I18n.with_locale(:es) { 1_001_000_000.to_words }
+# 1.2.2 => "mil un millón"
+# 1.2.3 => "mil un millones"
+```
+
 ## Upgrading to Version 1.2.2
 
 ### French and Italian Fractions Count Tenths in the Masculine
