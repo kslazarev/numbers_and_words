@@ -16,6 +16,16 @@ I18n.with_locale(:it) { 21.21.to_words(gender: :female, fraction: true) }
 # 1.2.2 => "ventuna e ventuno centesimi"
 ```
 
+### German Round Scale Ordinals Keep the One of Their Count
+
+A German ordinal of a round million, billion or larger scale now keeps a one at the end of its count, as in 101 or 901. It left the one out, so the ordinal of 101,000,000 read the same as that of 100,000,000. A count of exactly one is still left out ("millionste").
+
+```ruby
+I18n.with_locale(:de) { 101_000_000.to_words(ordinal: true) }
+# 1.2.1 => "einhundertmillionste"
+# 1.2.2 => "einhunderteinmillionste"
+```
+
 ## Upgrading to Version 1.2.0
 
 The public API, `to_words` with the options in the README and on each language page, is unchanged. So is its output in every language, except as described below.

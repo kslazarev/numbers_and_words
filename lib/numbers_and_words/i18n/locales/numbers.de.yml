@@ -80,8 +80,10 @@ de:
         1000000000000000000000000000: '[{<scale-count}{ordinals.scales.octillions}{>}|{<thousands-count}{ordinals.octillions}]'
         1000000000000000000000000000000: '[{<scale-count}{ordinals.scales.nonillions}{>}|{<thousands-count}{ordinals.nonillions}]'
         1000000000000000000000000000000000: '[{<scale-count}{ordinals.scales.decillions}{>}|{<thousands-count}{ordinals.decillions}]'
+      # Only a count of one is left out; the rest of a larger count keeps its one ("einhunderteinmillionste").
       ordinal-count:
         extends: thousands-count
+        then: thousands-count
         1: ''
         2: '{ones.combine}'
     mega: [_, thousands, millions, billions, trillions, quadrillions, quintillions, sextillions, septillions, octillions, nonillions, decillions]

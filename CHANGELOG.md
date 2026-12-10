@@ -7,6 +7,7 @@
 ### Bugs
 
 * Count the tenths and hundredths of a French or Italian fraction in the masculine with `gender: :female` (`1.01.to_words(gender: :female, fraction: true)` is "une et un centième", not "une et une centième"). \[[#393](https://github.com/kslazarev/numbers_and_words/pull/393)\] \([@bardrop](https://github.com/bardrop)\)
+* Keep the one of a German round scale ordinal's count, such as 101 (`101_000_000.to_words(ordinal: true)` is "einhunderteinmillionste", not "einhundertmillionste", the ordinal of 100,000,000). \[[#394](https://github.com/kslazarev/numbers_and_words/pull/394)\] \([@bardrop](https://github.com/bardrop)\)
 * Your contribution here.
 
 ## 1.2.1 (2026/11/24)

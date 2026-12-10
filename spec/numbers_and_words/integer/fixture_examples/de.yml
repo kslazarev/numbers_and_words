@@ -104,6 +104,9 @@ to_words:
     2001000: zweimillioneneintausendste
     1000000000: milliardste
     1000000000000: billionste
+    100000000: einhundertmillionste
+    101000000: einhunderteinmillionste
+    901000000000: neunhunderteinmilliardste
   male gender:
     options:
       :gender: male
