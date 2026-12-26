@@ -12,6 +12,20 @@ I18n.with_locale(:es) { 1_001_000_000.to_words }
 # 1.2.3 => "mil un millones"
 ```
 
+### Catalan Numbers Take Their Form Before a Unit
+
+A Catalan number before a masculine `unit` now ends in "un" instead of "u", the form used for counting. A number that ends in a scale word of a million or more now takes "de" before the unit, or "d'" before a vowel or h, as in Spanish and French. Numbers without a unit, decimals and ordinals are unchanged.
+
+```ruby
+I18n.with_locale(:ca) { 21.to_words(unit: :euro) }
+# 1.2.2 => "vint-i-u euros"
+# 1.2.3 => "vint-i-un euros"
+
+I18n.with_locale(:ca) { 1_000_000.to_words(unit: :euro) }
+# 1.2.2 => "un milió euros"
+# 1.2.3 => "un milió d'euros"
+```
+
 ## Upgrading to Version 1.2.2
 
 ### French and Italian Fractions Count Tenths in the Masculine

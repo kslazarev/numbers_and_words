@@ -52,6 +52,21 @@ I18n.with_locale(:ca) { 3.1416.to_words }
 
 ## Options
 
+### Unit
+
+Before a masculine `unit`, u is un, alone and at the end of a compound (un euro, vint-i-un euros, cent un euros). A number that ends in milió or a larger scale word takes de before the unit, as the Institut d'Estudis Catalans prescribes, or d' before a vowel or h (un milió d'euros, dos milions de dòlars). De stays whole before ia, ie, io and iu (un milió de iens); set `elision: true` in the unit's translation for a word such as ions.
+
+```ruby
+I18n.with_locale(:ca) { 21.to_words(unit: :euro) }
+# => "vint-i-un euros"
+
+I18n.with_locale(:ca) { 2_000_000.to_words(unit: :euro) }
+# => "dos milions d'euros"
+
+I18n.with_locale(:ca) { 1.21.to_words(unit: :euro, subunit: :centim) }
+# => "un euro i vint-i-un cèntims"
+```
+
 ### Precision
 
 The `precision` option pads the fractional part with zeros to that many digits.
@@ -118,6 +133,7 @@ I18n.with_locale(:ca) { 0.7.to_words(remove_zero: true) }
 ## Sources
 
 - [Institut d'Estudis Catalans: Ortografia catalana](https://www.iec.cat/llengua/documents/ortografia_catalana_versio_digital.pdf): The spelling standard, including the hyphenation of numerals (vint-i-u, dos-cents, cent vint).
+- [Institut d'Estudis Catalans: Llibre d'estil, chapter XII](https://estil.iec.cat/wp-content/uploads/sites/24/2019/02/12_Pag_459-502_p.pdf): Vint-i-un and vint-i-una, and de between milió and its noun (deu milions d'euros).
 - [Universitat de Barcelona: Llibre d'estil, Numerals](https://www.ub.edu/llibre-estil/criteri_bloc.php?id=308): Hyphens between tens and units and between units and hundreds, also in ordinals.
 - [Omniglot: Catalan Numbers](https://www.omniglot.com/language/numbers/catalan.htm): Cardinals, the feminine forms and ordinals such as vint-i-unè.
 - [Unicode CLDR: Catalan Number Spellout Rules](https://github.com/unicode-org/cldr/blob/main/common/rbnf/ca.xml): The spell-out rules ICU uses to write numbers in words.

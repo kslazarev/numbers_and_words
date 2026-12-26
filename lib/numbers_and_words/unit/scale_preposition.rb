@@ -5,7 +5,8 @@ module NumbersAndWords
     # A whole number that ends in a scale noun of a million or more ("um milhão", "mil milhões", "mil millones")
     # takes the locale's numbers.unit_scale_preposition before the unit: "um milhão de reais", "un milione di euro".
     # Before a unit form that starts with one of the letters under numbers.unit_scale_preposition_elided_before,
-    # numbers.unit_scale_preposition_elided replaces it: "un million d'euros". A unit translation sets
+    # numbers.unit_scale_preposition_elided replaces it: "un million d'euros", unless the form starts with one of the
+    # strings under numbers.unit_scale_preposition_kept_before (Catalan "un milió de iens"). A unit translation sets
     # elision: true for a mute h (d'hectares) or false for any other exception.
     # The number ends in a scale noun when its last six digits are zero: whatever the scale, its last non-zero
     # group of three digits is then a million or larger, with no number after it.
@@ -30,7 +31,11 @@ module NumbersAndWords
         return entry[:elision] if entry.is_a?(Hash) && entry.key?(:elision)
 
         letters = word('unit_scale_preposition_elided_before')
-        !letters.empty? && form.match?(/\A[#{Regexp.escape(letters)}]/i)
+        !letters.empty? && form.match?(/\A[#{Regexp.escape(letters)}]/i) && !form.downcase.start_with?(*kept_before)
+      end
+
+      def kept_before
+        I18n.t('numbers.unit_scale_preposition_kept_before', locale: I18n.local_language, default: [])
       end
 
       def word(name)
