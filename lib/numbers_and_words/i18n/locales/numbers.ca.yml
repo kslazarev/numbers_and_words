@@ -106,12 +106,12 @@ ca:
           undecillions: sextilionena
     subunit_separator: i
     # A number that ends in a scale word of a million or more takes de before its unit ("un milió de dòlars"), d' before
-    # a vowel or the silent h ("dos milions d'euros", "un milió d'hores"), but not before an i that starts a diphthong
-    # ("un milió de iens").
+    # a vowel or the silent h ("dos milions d'euros", "un milió d'hores"), but not before an i or u that starts a
+    # diphthong, with or without an h ("un milió de iens", "de hienes", "de uadis"). These entries are lowercase.
     unit_scale_preposition: de
     unit_scale_preposition_elided: "d'"
     unit_scale_preposition_elided_before: aeiouàèéíïòóúüh
-    unit_scale_preposition_kept_before: [ia, ie, io, iu]
+    unit_scale_preposition_kept_before: [ia, ie, io, iu, hia, hie, hio, hiu, ua]
     # Before a masculine unit, "u" alone or as the last word or hyphenated part of a number is "un" (un euro, vint-i-un
     # euros, cent un euros). The endings start with the hyphen or space, since nou and deu end in "u" too.
     before_unit:

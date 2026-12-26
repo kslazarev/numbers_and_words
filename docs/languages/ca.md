@@ -54,7 +54,7 @@ I18n.with_locale(:ca) { 3.1416.to_words }
 
 ### Unit
 
-Before a masculine `unit`, u is un, alone and at the end of a compound (un euro, vint-i-un euros, cent un euros). A number that ends in milió or a larger scale word takes de before the unit, as the Institut d'Estudis Catalans prescribes, or d' before a vowel or h (un milió d'euros, dos milions de dòlars). De stays whole before ia, ie, io and iu (un milió de iens); set `elision: true` in the unit's translation for a word such as ions.
+Before a masculine `unit`, u is un, alone and at the end of a compound (un euro, vint-i-un euros, cent un euros). A number that ends in milió or a larger scale word takes de before the unit, as the Institut d'Estudis Catalans prescribes, or d' before a vowel or h (un milió d'euros, dos milions de dòlars). De stays whole before ia, ie, io and iu, also after an h, and before ua (un milió de iens, de hienes, de uadis); set `elision: true` in the unit's translation for a word such as ions or hiats.
 
 ```ruby
 I18n.with_locale(:ca) { 21.to_words(unit: :euro) }

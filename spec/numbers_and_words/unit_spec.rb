@@ -384,12 +384,14 @@ describe NumbersAndWords::Unit do
       expect([words(:fr, 1_000_100, unit: :euro), words(:fr, 1_000, unit: :euro)]).to eq(['un million cent euros', 'mille euros'])
     end
 
-    it "puts de before the unit in Catalan, d' before a vowel or h, and de before an i that starts a diphthong" do
+    it "puts de before the unit in Catalan, d' before a vowel or h, and de before an i or u that starts a diphthong" do
       I18n.backend.store_translations(:ca, units: { euro: { one: 'euro', other: 'euros' }, dolar: { one: 'dòlar', other: 'dòlars' },
                                                     hora: { one: 'hora', other: 'hores', gender: :female }, yen: { one: 'ien', other: 'iens' },
-                                                    imatge: { one: 'imatge', other: 'imatges', gender: :female }, ion: { one: 'ió', other: 'ions', elision: true } })
+                                                    imatge: { one: 'imatge', other: 'imatges', gender: :female }, ion: { one: 'ió', other: 'ions', elision: true },
+                                                    hiena: { one: 'hiena', other: 'hienes', gender: :female }, uadi: { one: 'uadi', other: 'uadis' } })
       expect(%i[euro dolar hora yen imatge ion].map { |unit| words(:ca, 2_000_000, unit:) })
         .to eq(["dos milions d'euros", 'dos milions de dòlars', "dos milions d'hores", 'dos milions de iens', "dos milions d'imatges", "dos milions d'ions"])
+      expect(%i[hiena uadi].map { |unit| words(:ca, 2_000_000, unit:) }).to eq(['dos milions de hienes', 'dos milions de uadis'])
       expect([1_000_000_000, 1_000_100, 1_000].map { |number| words(:ca, number, unit: :euro) }).to eq(["mil milions d'euros", 'un milió cent euros', 'mil euros'])
     end
 
