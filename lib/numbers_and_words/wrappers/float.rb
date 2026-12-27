@@ -12,16 +12,19 @@ module NumbersAndWords
       end
 
       def to_words(options = {})
-        Sign.words(number, options) { |value| unsigned_words(value, options) }
+        Sign.words(rounded(options[:precision]), options) { |value| unsigned_words(value, options) }
+      end
+
+      # A precision shorter than the fractional part rounds the number to that many places (0.129 with precision: 2
+      # reads 0.13).
+      def rounded(precision)
+        precision ? number.round(precision).to_f : number
       end
 
       private
 
-      # A precision shorter than the fractional part rounds the number to that many places (0.129 with precision: 2
-      # reads 0.13).
       def unsigned_words(value, options)
         @options = options
-        value = value.round(precision).to_f if precision && value.round(precision) != value
         @parts = decimal_string(value).split('.')
         words = []
         words << integral_part_with(options)

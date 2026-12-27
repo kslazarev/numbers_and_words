@@ -20,7 +20,10 @@ module NumbersAndWords
 
     # A number followed by its unit: "twenty-one dollars", "one point five dollars".
     def phrase(number, unit, options)
-      number = number.to_i if number.is_a?(::Float) && (number % 1).zero?
+      if number.is_a?(::Float)
+        number = Wrappers::Float.new(number).rounded(options[:precision])
+        number = number.to_i if (number % 1).zero?
+      end
       key = "#{SCOPE}.#{unit}"
       entry = lookup(unit, key)
       return join(Wrappers::Float.new(number).to_words(options), decimal_form(unit, key, entry, number)) if number.is_a?(::Float)

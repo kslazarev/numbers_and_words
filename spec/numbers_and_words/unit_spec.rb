@@ -470,6 +470,14 @@ describe NumbersAndWords::Unit do
         .to eq(['two dollars', 'двадцать одна копейка', ['one dollar', 'one point five dollars']])
     end
 
+    it 'reads a float that its precision rounds to a whole number as a whole number' do
+      expect([words(:en, 0.999, unit: :dollar, precision: 2), words(:en, 2.004, unit: :dollar, precision: 2), words(:en, -0.001, unit: :dollar, precision: 2),
+              words(:ru, 5.004, unit: :ruble, precision: 2), words(:ru, 1.999, unit: :kopeck, precision: 2)])
+        .to eq(['one dollar', 'two dollars', 'zero dollars', 'пять рублей', 'две копейки'])
+      expect([words(:en, 0.994, unit: :dollar, precision: 2), words(:fr, 1.994, unit: :euro, precision: 2)])
+        .to eq(['zero point nine nine dollars', 'un virgule quatre-vingt-dix-neuf euro'])
+    end
+
     it 'keeps the fraction reading with fraction: true' do
       expect(words(:en, 1.5, unit: :dollar, fraction: true)).to eq('one and five tenths dollars')
     end
