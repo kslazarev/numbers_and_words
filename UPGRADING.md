@@ -26,6 +26,24 @@ I18n.with_locale(:ca) { 1_000_000.to_words(unit: :euro) }
 # 1.2.3 => "un milió d'euros"
 ```
 
+### Floats Rounded to a Whole Number Read as Whole Numbers
+
+A float that the `precision` option rounds to a whole number now takes the unit form of that whole number, as `1.0` does. It took the form after a decimal. A negative float that rounds to zero no longer starts with the minus word.
+
+```ruby
+I18n.with_locale(:en) { 0.999.to_words(unit: :dollar, precision: 2) }
+# 1.2.2 => "one dollars"
+# 1.2.3 => "one dollar"
+
+I18n.with_locale(:ru) { 5.004.to_words(unit: :ruble, precision: 2) }
+# 1.2.2 => "пять целых рубля"
+# 1.2.3 => "пять рублей"
+
+I18n.with_locale(:en) { -0.001.to_words(precision: 2) }
+# 1.2.2 => "minus zero"
+# 1.2.3 => "zero"
+```
+
 ## Upgrading to Version 1.2.2
 
 ### French and Italian Fractions Count Tenths in the Masculine

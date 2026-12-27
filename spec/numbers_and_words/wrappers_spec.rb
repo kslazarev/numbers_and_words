@@ -40,6 +40,11 @@ describe NumbersAndWords::Wrappers do
       end
     end
 
+    it 'has no minus word for a negative number that rounds to zero' do
+      expect([-0.001.to_words(precision: 2), -0.4.to_words(precision: 0), -0.006.to_words(precision: 2, fraction: true)])
+        .to eq(['zero', 'zero', 'minus zero and one hundredth'])
+    end
+
     it 'reads nothing for zero with remove_zero, without the decimal word' do
       expect(%i[en en-GB da fi].map { |locale| I18n.with_locale(locale) { 0.0.to_words(remove_zero: true) } }).to eq(['', '', '', ''])
     end
