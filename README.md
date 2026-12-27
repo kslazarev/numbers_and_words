@@ -228,6 +228,10 @@ ru:
   units:
     ruble: { one: рубль, few: рубля, many: рублей, other: рубля, gender: male }
     kopeck: { one: копейка, few: копейки, many: копеек, other: копейки, gender: female }
+ca:
+  units:
+    euro: { one: euro, other: euros }
+    centim: { one: cèntim, other: cèntims }
 zh:
   units:
     yuan: 元
@@ -266,7 +270,7 @@ I18n.with_locale(:zh) { 21.to_words(unit: :yuan) }
 # => "二十一元"
 ```
 
-The unit follows the number after a space, or with no space in Chinese, Japanese and Thai. Hebrew and Arabic put one after its unit, and Arabic says two with the dual form alone, as their pages describe. Before a unit, a number takes the form it has before a noun, listed under `numbers.before_unit` in the locale file. Examples are German "ein Euro" and "eine Mark", Swedish "en krona", Italian "un euro", Romanian "un leu" and "o liră", Hungarian "két forint" and Spanish "un euro" (see `apocopated` on its page). The unit's `gender` picks between these forms. With `ordinal: true` the unit is singular, since an ordinal names one item: the twenty-first dollar. Decimals keep their cardinal form.
+The unit follows the number after a space, or with no space in Chinese, Japanese and Thai. Hebrew and Arabic put one after its unit, and Arabic says two with the dual form alone, as their pages describe. Before a unit, a number takes the form it has before a noun, listed under `numbers.before_unit` in the locale file. Examples are German "ein Euro" and "eine Mark", Swedish "en krona", Italian "un euro", Romanian "un leu" and "o liră", Hungarian "két forint", Catalan "vint-i-un euros" and Spanish "un euro" (see `apocopated` on its page). The unit's `gender` picks between these forms. With `ordinal: true` the unit is singular, since an ordinal names one item: the twenty-first dollar. Decimals keep their cardinal form.
 
 ```ruby
 I18n.with_locale(:en) { 21.to_words(unit: :dollar, ordinal: true) }
@@ -278,7 +282,7 @@ I18n.with_locale(:ru) { 22.to_words(unit: :kopeck, ordinal: true) }
 
 A unit without a translation, or missing both the form a number needs and the `other` form, raises `NumbersAndWords::UnsupportedOptionError`, such as `The unit :euro has no translation in :ru, expected at units.euro.`. Unit forms are nominative, so `unit` with another `case` raises too.
 
-In Spanish, French, Italian and Portuguese, a whole number that ends in a scale word of a million or more takes `de` (Italian `di`) before the unit. One that ends in another word, such as `mil`, doesn't. French shortens `de` to `d'` before a vowel. A unit sets `elision: true` for a mute h (`d'hectares`), or `elision: false` for another exception. Romanian puts `de` in the unit forms, as it does for any number from 20.
+In Spanish, French, Italian, Portuguese and Catalan, a whole number that ends in a scale word of a million or more takes `de` (Italian `di`) before the unit. One that ends in another word, such as `mil`, doesn't. French and Catalan shorten `de` to `d'` before a vowel, and Catalan before h too. A unit sets `elision: true` for a mute h (`d'hectares`), or `elision: false` for another exception. Romanian puts `de` in the unit forms, as it does for any number from 20.
 
 ```ruby
 I18n.with_locale(:fr) { 2_000_000.to_words(unit: :euro) }

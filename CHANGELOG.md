@@ -7,6 +7,7 @@
 ### Bugs
 
 * Spell a Spanish count of millions after mil in the plural (`1_001_000_000.to_words` is "mil un millones", not "mil un millón"), as in "novecientos un millones", and the same for billones and larger scales. \[[#395](https://github.com/kslazarev/numbers_and_words/pull/395)\] \([@bardrop](https://github.com/bardrop)\)
+* Spell a Catalan number before a unit with "un" and "de" (`1.to_words(unit: :euro)` is "un euro", not "u euro", and `1_000_000.to_words(unit: :euro)` is "un milió d'euros", not "un milió euros"). \[[#396](https://github.com/kslazarev/numbers_and_words/pull/396)\] \([@bardrop](https://github.com/bardrop)\)
 * Your contribution here.
 
 ## 1.2.2 (2026/12/10)

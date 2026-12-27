@@ -33,6 +33,7 @@ Everything about a language belongs in its locale file. Use Ruby only for what r
   * The `unit` option reads these keys (see `lib/numbers_and_words/unit/`):
     * The `subunit_separator` and `subunit_separator_attached` keys join a unit and its subunit.
     * The `unit_scale_preposition` key gives the preposition after a scale word, with `unit_scale_preposition_elided` and the letters it is elided before, `unit_scale_preposition_elided_before`.
+    * The `unit_scale_preposition_kept_before` key lists, in lowercase, the starts of units that keep the full preposition even so (`ie` for Catalan "de iens").
     * The `before_unit` and `unit_order` keys give the form and position of a number before its unit.
     * The `unit_after_decimal` key gives the form after a decimal (`{form: few}`, or `{below_two: one}`).
     * The `unit_after_zero` key gives the form after zero (`one`).
