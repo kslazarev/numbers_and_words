@@ -8,11 +8,12 @@ on:
         type: string
         required: false
       dry-run:
-        description: Check Release Prerequisites Without Releasing
+        description: Prepare, Test, and Build the Release Without Publishing It
         type: boolean
         default: false
 
 permissions:
+  actions: read
   contents: write
   id-token: write
 
@@ -20,9 +21,9 @@ jobs:
   release:
     name: Release
     if: github.repository == 'kslazarev/numbers_and_words'
-    uses: dblock/ruby-gem-release/.github/workflows/release.yml@fc9b2673899047f7cb021e4c7f6528d819d06f77 # v0.9.0
+    uses: dblock/ruby-gem-release/.github/workflows/release.yml@b5352ba558b8d509cc5ab3146a6ecd68da4b9a31 # v0.12.0
     with:
       ruby-version: '4.0'
       version: ${{ inputs.version }}
       dry-run: ${{ inputs.dry-run }}
-      test: bundle exec rake && bundle exec rake build && bundle exec ruby script/verify_package.rb
+      test-command: bundle exec rake && bundle exec rake build && bundle exec ruby script/verify_package.rb

@@ -10,9 +10,9 @@ if RUBY_ENGINE == 'ruby' && Gem::Version.new(RUBY_VERSION) >= Gem::Version.new('
     include RubyGemRelease::RSpec
 
     it 'releases the gemspec version and prepares the next development iteration' do
-      skip 'ruby-gem-release 0.9.0 subprocess fixtures require POSIX PATH handling' if Gem.win_platform?
+      skip 'ruby-gem-release subprocess fixtures require POSIX PATH handling' if Gem.win_platform?
       skip 'Release tooling is validated on stable Ruby, not development snapshots' if RUBY_PATCHLEVEL.negative?
-      # The release workflow runs the specs after dating the (Next) heading, and then validates the changelog itself.
+      # The release workflow dates the (Next) heading and validates the changelog before it runs the specs.
       skip 'CHANGELOG.md has no (Next) heading to release' unless File.read(File.expand_path('../CHANGELOG.md', __dir__)).match?(/^## \S+ \(Next\)$/)
 
       with_release_project do |project|
@@ -38,13 +38,13 @@ if RUBY_ENGINE == 'ruby' && Gem::Version.new(RUBY_VERSION) >= Gem::Version.new('
           expect(File.binread(File.join(directory, destination, '1.2.3.gem'))).to eq(File.binread(archive))
         end
         expect(project.git('status', '--porcelain')).to eq('')
-        expect { project.release! }.to raise_error(/Nothing to release/)
+        expect { project.release! }.to raise_error(/empty release notes/)
         expect(project.git('ls-remote', '--tags', 'origin')).not_to include('refs/tags/v1.2.4')
       end
     end
 
     it 'drops changelog sections without notes from a release' do
-      skip 'ruby-gem-release 0.9.0 subprocess fixtures require POSIX PATH handling' if Gem.win_platform?
+      skip 'ruby-gem-release subprocess fixtures require POSIX PATH handling' if Gem.win_platform?
       skip 'Release tooling is validated on stable Ruby, not development snapshots' if RUBY_PATCHLEVEL.negative?
 
       with_release_project do |project|

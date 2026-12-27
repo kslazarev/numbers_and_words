@@ -1,6 +1,6 @@
 # Releasing
 
-Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release) 0.9.0, which builds the gem from `numbers_and_words.gemspec`. The gemspec reads its version from `lib/numbers_and_words/version.rb`, so preparing a release only updates that file and the changelog. Only a manual workflow dispatch publishes. Merging a PR never does.
+Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release), which builds the gem from `numbers_and_words.gemspec`. The gemspec reads its version from `lib/numbers_and_words/version.rb`, so preparing a release only updates that file and the changelog. Only a manual workflow dispatch publishes. Merging a PR never does.
 
 ## One-Time Setup
 
@@ -10,13 +10,13 @@ Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release) 0.9.
 
 ## Validation
 
-Consumers support Ruby 3.1, but release tooling (ruby-gem-release and the native Commonmarker gem) needs CRuby 3.3+. Its specs are skipped on Ruby 3.1 and 3.2, JRuby, Windows and Ruby head. The workflow runs on Ruby 4.0. The reusable workflow is pinned to its release tag's commit. Upgrade it together with the gem, following the [upstream notes](https://github.com/dblock/ruby-gem-release/blob/v0.9.0/UPGRADING.md).
+Consumers support Ruby 3.1, but release tooling (ruby-gem-release and the native Commonmarker gem) needs CRuby 3.3+. Its specs are skipped on Ruby 3.1 and 3.2, JRuby, Windows and Ruby head. The workflow runs on Ruby 4.0. The reusable workflow is pinned to its release tag's commit. Dependabot upgrades it together with the gem in one pull request. Follow the [upstream notes](https://github.com/dblock/ruby-gem-release/blob/master/UPGRADING.md).
 
 Run `bundle exec rake`, then `bundle exec rake build` and `bundle exec ruby script/verify_package.rb`. The release spec prepares a release against disposable local Git remotes and a fake registry, without authenticating, publishing or pushing.
 
 ## Dry Run
 
-The `gh workflow run release.yml --repo kslazarev/numbers_and_words --ref master -f dry-run=true` command checks the setup without changing anything. It runs in the `release` environment, so reviewers approve it. It exchanges an OIDC token with RubyGems and checks that the release commit and tag can be pushed.
+The `gh workflow run release.yml --repo kslazarev/numbers_and_words --ref master -f dry-run=true` command prepares, tests and builds the release without pushing or publishing anything. It runs in the `release` environment, so reviewers approve it. It exchanges an OIDC token with RubyGems and checks that the release commit and tag can be pushed. A dry run fails if the changelog has no notes to release.
 
 ## Publish
 
@@ -24,4 +24,4 @@ Once a release is authorized, run `gh workflow run release.yml --repo kslazarev/
 
 The workflow prepares the version and changelog, tests the installed archive, publishes it through RubyGems trusted publishing, pushes the release commit and tag, and creates a GitHub Release. It then bumps the patch version and starts a new changelog section.
 
-Never run `release:publish` as a preview. After publishing, check the registry, tag, GitHub Release and next development version. If a run fails after publishing, inspect what exists before retrying. Never overwrite a published version or move a tag. See the [upstream recovery guide](https://github.com/dblock/ruby-gem-release/blob/v0.9.0/RELEASING.md#verify-and-recover).
+Never run `release:publish` as a preview. After publishing, check the registry, tag, GitHub Release and next development version. If a run fails after publishing, inspect what exists before retrying. Never overwrite a published version or move a tag. See the [upstream recovery guide](https://github.com/dblock/ruby-gem-release/blob/master/RELEASING.md#verify-and-recover).
