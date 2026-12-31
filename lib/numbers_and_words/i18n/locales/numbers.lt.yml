@@ -3,7 +3,7 @@ lt:
     # The plural category of a count (see NumbersAndWords::I18n::PluralRule); any other count is other.
     plural:
       one: 'n % 10 = 1 and n % 100 != 11'
-      ones: 'n % 10 = 2,3,4,5,6,7,8,9 and n % 100 != 12,13,14,15,16,17,18,19'
+      few: 'n % 10 = 2,3,4,5,6,7,8,9 and n % 100 != 12,13,14,15,16,17,18,19'
     supported_options:
       gender: {values: [male, female], default: male}
       ordinal: true
@@ -94,47 +94,47 @@ lt:
     mega: [_, thousands, millions, billions, trillions, quadrillions, quintillions, sextillions, septillions, octillions, nonillions, decillions]
     thousands:
       one: tūkstantis
-      ones: tūkstančiai
+      few: tūkstančiai
       other: tūkstančių
     millions:
       one: milijonas
-      ones: milijonai
+      few: milijonai
       other: milijonų
     billions:
       one: milijardas
-      ones: milijardai
+      few: milijardai
       other: milijardų
     trillions:
       one: trilijonas
-      ones: trilijonai
+      few: trilijonai
       other: trilijonų
     quadrillions:
       one: kvadrilijonas
-      ones: kvadrilijonai
+      few: kvadrilijonai
       other: kvadrilijonų
     quintillions:
       one: kvintilijonas
-      ones: kvintilijonai
+      few: kvintilijonai
       other: kvintilijonų
     sextillions:
       one: sekstilijonas
-      ones: sekstilijonai
+      few: sekstilijonai
       other: sekstilijonų
     septillions:
       one: septilijonas
-      ones: septilijonai
+      few: septilijonai
       other: septilijonų
     octillions:
       one: oktilijonas
-      ones: oktilijonai
+      few: oktilijonai
       other: oktilijonų
     nonillions:
       one: nonilijonas
-      ones: nonilijonai
+      few: nonilijonai
       other: nonilijonų
     decillions:
       one: decilijonas
-      ones: decilijonai
+      few: decilijonai
       other: decilijonų
     ordinals:
       # The feminine of an ordinal ("pirma", "šimtoji", "milijoninė").

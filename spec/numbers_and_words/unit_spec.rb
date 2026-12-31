@@ -168,6 +168,16 @@ describe NumbersAndWords::Unit do
       expect([1, 2, 5].map { |number| words(:cs, number, unit: :koruna) }).to eq(['jedna koruna', 'dvě koruny', 'pět korun'])
     end
 
+    it 'spells Lithuanian' do
+      I18n.backend.store_translations(:lt, units: { euro: { one: 'euras', few: 'eurai', other: 'eurų' }, cent: { one: 'centas', few: 'centai', other: 'centų' },
+                                                    valanda: { one: 'valanda', few: 'valandos', other: 'valandų', gender: :female } })
+      expect([0, 1, 2, 9, 10, 11, 12, 19, 21, 22, 112, 2_000].map { |number| words(:lt, number, unit: :euro) })
+        .to eq(['nulis eurų', 'vienas euras', 'du eurai', 'devyni eurai', 'dešimt eurų', 'vienuolika eurų', 'dvylika eurų', 'devyniolika eurų',
+                'dvidešimt vienas euras', 'dvidešimt du eurai', 'šimtas dvylika eurų', 'du tūkstančiai eurų'])
+      expect([words(:lt, -2, unit: :euro), words(:lt, 22, unit: :valanda), words(:lt, 2.03, unit: :euro, subunit: :cent), words(:lt, 2, unit: :euro, ordinal: true)])
+        .to eq(['minus du eurai', 'dvidešimt dvi valandos', 'du eurai trys centai', 'antras euras'])
+    end
+
     it 'spells Romanian with "de" before the unit from 20' do
       expect([2, 19, 20, 21, 101, 120].map { |number| words(:ro, number, unit: :leu) })
         .to eq(['doi lei', 'nouăsprezece lei', 'douăzeci de lei', 'douăzeci și unu de lei', 'o sută unu lei', 'o sută douăzeci de lei'])

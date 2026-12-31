@@ -11,6 +11,7 @@
 * Spell a Spanish count of millions after mil in the plural (`1_001_000_000.to_words` is "mil un millones", not "mil un millón"), as in "novecientos un millones", and the same for billones and larger scales. \[[#395](https://github.com/kslazarev/numbers_and_words/pull/395)\] \([@bardrop](https://github.com/bardrop)\)
 * Spell a Catalan number before a unit with "un" and "de" (`1.to_words(unit: :euro)` is "un euro", not "u euro", and `1_000_000.to_words(unit: :euro)` is "un milió d'euros", not "un milió euros"). \[[#396](https://github.com/kslazarev/numbers_and_words/pull/396)\] \([@bardrop](https://github.com/bardrop)\)
 * Read a float that `precision` rounds to a whole number as that number: its unit takes the whole number's form (`0.999.to_words(unit: :dollar, precision: 2)` is "one dollar", not "one dollars"), and one that rounds to zero has no minus word. \[[#398](https://github.com/kslazarev/numbers_and_words/pull/398)\] \([@vikashagarwal](https://github.com/vikashagarwal)\)
+* Use the `few` plural category in Lithuanian, as Unicode CLDR does, instead of `ones`: a unit takes its `few` form (`2.to_words(unit: :euro)` is "du eurai", not "du eurų"), and `2_000.to_words` stays "du tūkstančiai" when rails-i18n is loaded. \[[#399](https://github.com/kslazarev/numbers_and_words/pull/399)\] \([@buihdk](https://github.com/buihdk)\)
 * Your contribution here.
 
 ## 1.2.2 (2026/12/10)

@@ -239,6 +239,9 @@ he:
   units:
     shekel: { one: שקל, other: שקלים, gender: male }
     agora: { one: אגורה, other: אגורות, gender: female }
+lt:
+  units:
+    euro: { one: euras, few: eurai, other: eurų }
 ar:
   units:
     dinar: { zero: دينار, one: دينار, two: ديناران, few: دنانير, many: دينارًا, other: دينار }

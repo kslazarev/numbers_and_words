@@ -44,6 +44,21 @@ I18n.with_locale(:lt) { 21.05.to_words }
 
 ## Options
 
+### Unit
+
+With the [`unit`](../../README.md#unit) option, a unit takes its `one` form after a count ending in 1 but not 11, its `few` form after one ending in 2 to 9 but not 12 to 19, and its `other` form, the genitive plural, after the rest.
+
+```ruby
+I18n.with_locale(:lt) { 21.to_words(unit: :euro) }
+# => "dvidešimt vienas euras"
+
+I18n.with_locale(:lt) { 22.to_words(unit: :euro) }
+# => "dvidešimt du eurai"
+
+I18n.with_locale(:lt) { 12.to_words(unit: :euro) }
+# => "dvylika eurų"
+```
+
 ### Precision
 
 The `precision` option pads the fractional part with zeros to that many digits.
