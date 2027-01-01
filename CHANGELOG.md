@@ -2,8 +2,9 @@
 
 ### Features
 
-* Pin GitHub Actions to commit SHAs, and have Dependabot update ruby-gem-release and its release workflow in one pull request. \[[#397](https://github.com/kslazarev/numbers_and_words/pull/397)\] \([@dblock](https://github.com/dblock)\)
+* Have Dependabot update ruby-gem-release and its release workflow in one pull request. \[[#397](https://github.com/kslazarev/numbers_and_words/pull/397)\] \([@dblock](https://github.com/dblock)\)
 * Upgrade ruby-gem-release to 0.12.0. \[[#397](https://github.com/kslazarev/numbers_and_words/pull/397)\] \([@dblock](https://github.com/dblock)\)
+* Lock GitHub Actions to commits in a lockfile, `.github/workflows/actions.lock`. \[[#401](https://github.com/kslazarev/numbers_and_words/pull/401)\] \([@dblock](https://github.com/dblock)\)
 * Your contribution here.
 
 ### Bugs
