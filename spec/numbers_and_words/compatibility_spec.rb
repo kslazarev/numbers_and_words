@@ -61,6 +61,12 @@ describe NumbersAndWords::Compatibility, :compatibility do
       expect(Kernel).not_to have_received(:warn)
     end
 
+    it 'reads an option passed under a string name instead of its default' do
+      allow(Kernel).to receive(:warn)
+      expect([words(:en, 1.5, 'fraction' => true), words(:en, 1.5, 'fraction' => false)]).to eq(['one and five tenths', 'one point five'])
+      expect(Kernel).not_to have_received(:warn)
+    end
+
     it 'does not warn about decimal readings for integers' do
       allow(Kernel).to receive(:warn)
       expect(words(:en, 21)).to eq('twenty-one')

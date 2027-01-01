@@ -174,7 +174,7 @@ Regional locales use their language: `en-AU`, `en-CA`, `en-IN` and `en-US` use `
 
 ## Options / Опции / Options
 
-Pass options to `to_words`. The options below work in every language. Language options, such as `gender`, `ordinal` or `remove_zero`, are on each language page.
+Pass options to `to_words`. The options below work in every language. Language options, such as `gender`, `ordinal` or `remove_zero`, are on each language page. An option's name is a symbol or a string, so a hash read from JSON or YAML works as it is.
 
 ### Precision
 
