@@ -2,6 +2,20 @@
 
 ## Upgrading to Version 1.2.3
 
+### Options Under String Names Are Read
+
+An option passed under a string name, such as `'ordinal' => true` in a hash read from JSON or YAML, now reads like the same option under a symbol name. Only `unit`, `subunit` and `fallback` were read under a string name. The other options were checked and then ignored, and `fraction` under a string name also turned off its 1.x default. A call that passes such an option now gets the reading it asks for.
+
+```ruby
+I18n.with_locale(:en) { 21.to_words('ordinal' => true) }
+# 1.2.2 => "twenty-one"
+# 1.2.3 => "twenty-first"
+
+I18n.with_locale(:en) { 1.5.to_words('fraction' => true) }
+# 1.2.2 => "one point five"
+# 1.2.3 => "one and five tenths"
+```
+
 ### Lithuanian Uses the Few Plural Category
 
 The gem's Lithuanian plural rule now names the category of counts such as 2 to 9 and 22 to 29 `few`, as Unicode CLDR and rails-i18n do. It was `ones`, so a unit or any other counted translation with a `few` form took its `other` form instead. A translation that has a form under `ones` needs to rename it to `few`.

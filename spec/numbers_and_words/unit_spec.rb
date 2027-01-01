@@ -41,6 +41,11 @@ describe NumbersAndWords::Unit do
       expect([words(:en, 2, unit: 'dollar'), words(:en, 5, unit: :metre)]).to eq(['two dollars', 'five m'])
     end
 
+    it 'reads the other options under string names too' do
+      expect([words(:en, 2, 'unit' => 'dollar', 'ordinal' => true), words(:en, 2.0, 'unit' => 'dollar', 'subunit' => 'cent', 'zero_subunit' => true)])
+        .to eq(['second dollar', 'two dollars and zero cents'])
+    end
+
     it 'chooses the form of a negative number by its absolute value, after the minus word' do
       expect([words(:en, -1, unit: :dollar), words(:en, -2, unit: :dollar)]).to eq(['minus one dollar', 'minus two dollars'])
     end

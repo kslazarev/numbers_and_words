@@ -59,6 +59,11 @@ describe NumbersAndWords::OptionsValidation do
       expect([words(:en, 21, ordinal: true), words(:en, 21, ordinal: false), words(:ru, 1, gender: 'female')]).to eq(%w[twenty-first twenty-one одна])
     end
 
+    it 'accepts string option names' do
+      expect([words(:en, 21, 'ordinal' => true), words(:ru, 1, 'gender' => 'female'), words(:en, 0.1, 'precision' => 2, 'micro_separator' => 'dot')])
+        .to eq(['twenty-first', 'одна', 'zero dot one zero'])
+    end
+
     it 'accepts global options in every language' do
       NumbersAndWords::I18n.languages.each do |locale|
         expect { words(locale, 1, precision: 2, micro_separator: ' ') }.not_to raise_error

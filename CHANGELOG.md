@@ -12,6 +12,7 @@
 * Spell a Catalan number before a unit with "un" and "de" (`1.to_words(unit: :euro)` is "un euro", not "u euro", and `1_000_000.to_words(unit: :euro)` is "un milió d'euros", not "un milió euros"). \[[#396](https://github.com/kslazarev/numbers_and_words/pull/396)\] \([@bardrop](https://github.com/bardrop)\)
 * Read a float that `precision` rounds to a whole number as that number: its unit takes the whole number's form (`0.999.to_words(unit: :dollar, precision: 2)` is "one dollar", not "one dollars"), and one that rounds to zero has no minus word. \[[#398](https://github.com/kslazarev/numbers_and_words/pull/398)\] \([@vikashagarwal](https://github.com/vikashagarwal)\)
 * Use the `few` plural category in Lithuanian, as Unicode CLDR does, instead of `ones`: a unit takes its `few` form (`2.to_words(unit: :euro)` is "du eurai", not "du eurų"), and `2_000.to_words` stays "du tūkstančiai" when rails-i18n is loaded. \[[#399](https://github.com/kslazarev/numbers_and_words/pull/399)\] \([@buihdk](https://github.com/buihdk)\)
+* Read every option passed under a string name (`21.to_words('ordinal' => true)` is "twenty-first", not "twenty-one"): only `unit`, `subunit` and `fallback` were read, and the others were checked and then ignored. \[[#400](https://github.com/kslazarev/numbers_and_words/pull/400)\] \([@buihdk](https://github.com/buihdk)\)
 * Your contribution here.
 
 ## 1.2.2 (2026/12/10)

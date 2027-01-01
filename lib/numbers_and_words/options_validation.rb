@@ -26,13 +26,15 @@ module NumbersAndWords
 
     module_function
 
+    # The supported options come back under symbol names, which the conversion reads. A name may also be a string,
+    # as in a hash read from JSON or YAML.
     def validate!(options)
       return options if options.nil? || options.empty?
 
       language = I18n.local_language
       supported = supported_options(language)
-      options.select do |name, value|
-        check = supported[name.to_sym]
+      options.transform_keys(&:to_sym).keep_if do |name, value|
+        check = supported[name]
         next unsupported(unsupported_option(name, language, supported)) unless check
         next unsupported(unsupported_value(name, value, language, check)) unless valid?(check, value)
 
