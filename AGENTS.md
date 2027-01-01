@@ -10,6 +10,7 @@ This page guides AI agents and contributors working on numbers_and_words. See [C
 * The `I18N_VERSION=1.6.0 bundle exec rspec` command tests against the oldest i18n release CI covers.
 * The `bundle exec rake build` command, followed by `bundle exec ruby script/verify_package.rb`, builds the gem and tests the installed archive in an isolated consumer, as CI's Package workflow does.
 * The `bundle exec ruby script/features.rb` command regenerates [docs/features.md](docs/features.md) after changing what a language supports; a spec fails when it is out of date.
+* The `gh actions-lock` command updates `.github/workflows/actions.lock` after adding an action or a workflow. It needs the [gh-actions-lock](https://github.com/github/gh-actions-lock) extension. Workflows name actions by version tag, and the lockfile holds their commits; GitHub runs only the locked commits. Dependabot updates both. The reusable release workflow isn't covered, so it stays pinned to a commit SHA.
 * The `bundle exec rake benchmark` command runs the throughput and allocation benchmarks, see [BENCHMARKS](BENCHMARKS.md).
 * The `bundle exec rspec spec/cldr_comparison_spec.rb` command compares spelled-out integers with the Unicode CLDR spell-out rules; it is also part of `rake spec`.
 * The `bundle exec ruby script/cldr_differences.rb` command updates the rule counts in `spec/fixtures/cldr_rules.yml` and the exceptions in `spec/fixtures/cldr_exceptions.yml`, see [CONTRIBUTING](CONTRIBUTING.md#unicode-cldr-comparison).
